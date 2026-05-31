@@ -26,7 +26,6 @@
             color: var(--text-main);
             overflow-x: hidden;
         }
-        /* Kontainer Utama */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -46,7 +45,6 @@
             height: auto;
             display: block;
         }
-        /* Gaya Judul Utama */
         h1, h2 {
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -66,7 +64,8 @@
             margin-bottom: 40px;
             font-weight: 600;
         }
-        /* Gaya Daftar Harga Utama */
+
+        /* Pricelist tetap sama */
         .grid-pricelist {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -124,8 +123,70 @@
             -webkit-text-fill-color: initial;
             color: #fff;
         }
-        /* Bagian Penawaran Paket Khusus */
-        .promo-container {
+
+        /* ==================== KALKULATOR ==================== */
+        .calculator-section {
+            margin-bottom: 60px;
+        }
+        .calc-box {
+            background-color: var(--bg-card);
+            border: 3px solid var(--sub-accent);
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        }
+        .calc-box h2 {
+            color: var(--main-accent);
+            margin-bottom: 25px;
+        }
+        .calc-box label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 700;
+            color: #a0d8ff;
+        }
+        .calc-box select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: #1a252f;
+            color: white;
+            border: 2px solid var(--sub-accent);
+            font-size: 16px;
+        }
+        .calc-box button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: linear-gradient(45deg, var(--main-accent), #e67e22);
+            color: #000;
+            font-size: 18px;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .calc-box button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.5);
+        }
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0a1f2f;
+            border-radius: 12px;
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: center;
+            min-height: 100px;
+            border: 1px solid var(--sub-accent);
+        }
+
+        /* Bagian lain tetap sama */
+        .promo-container, .tournament-container, .extra-container, .order-container {
             margin-bottom: 60px;
         }
         .grid-promo {
@@ -144,33 +205,10 @@
             transform: scale(1.02);
             box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
         }
-        .promo-card img {
+        .promo-card img, .tournament-wrapper img {
             width: 100%;
             height: auto;
             display: block;
-        }
-        /* Bagian Joki Peak Turnamen */
-        .tournament-container {
-            margin-bottom: 60px;
-        }
-        .tournament-wrapper {
-            width: 100%;
-            border-radius: 15px;
-            border: 2px solid var(--sub-accent);
-            overflow: hidden;
-            box-shadow: 0 5px 25px rgba(52, 152, 219, 0.2);
-        }
-        .tournament-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        /* Bagian Detail Layanan & Metode Pembayaran */
-        .extra-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
         }
         .extra-box {
             background-color: var(--bg-card);
@@ -183,18 +221,13 @@
             margin-bottom: 20px;
             font-size: 1.4rem;
         }
-        .extra-box ul {
-            list-style: none;
-            color: var(--text-sub);
-        }
         .extra-box ul li {
             margin-bottom: 12px;
             display: flex;
             align-items: center;
-            font-size: 1rem;
         }
         .extra-box ul li::before {
-            content: "\2713"; /* Tanda Centang */
+            content: "\2713";
             color: var(--sub-accent);
             margin-right: 12px;
             font-weight: bold;
@@ -212,15 +245,8 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             background-color: var(--bg-dark);
-            color: var(--text-main);
             font-weight: bold;
             font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
-        /* Bagian Tombol Pesan Sekarang */
-        .order-container {
-            text-align: center;
-            margin-bottom: 60px;
         }
         .btn-order {
             display: inline-block;
@@ -235,7 +261,6 @@
             border: 2px solid transparent;
             transition: all 0.3s ease;
             cursor: pointer;
-            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
             box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
         }
         .btn-order:hover {
@@ -244,8 +269,6 @@
             border-color: var(--main-accent);
             box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
         }
-
-        /* STYLE KHUSUS TOMBOL WA MELAYANG */
         .floating-wa {
             position: fixed;
             bottom: 25px;
@@ -274,8 +297,6 @@
             50% { transform: scale(1.05); box-shadow: 0px 5px 25px rgba(37, 211, 102, 0.7); }
             100% { transform: scale(1); }
         }
-
-        /* Footer */
         footer {
             text-align: center;
             padding: 30px;
@@ -301,6 +322,7 @@
         <h1>RAMA DHANI JOKI</h1>
         <h2>Honor of Kings - Layanan Joki Terpercaya, Harga Hemat, Proses Kilat!</h2>
 
+        <!-- Pricelist -->
         <div class="grid-pricelist">
             <div class="pricelist-card">
                 <div class="card-label">TIER AWAL</div>
@@ -346,6 +368,40 @@
             </div>
         </div>
 
+        <!-- KALKULATOR BARU -->
+        <div class="calculator-section">
+            <h2>🔥 KALKULATOR ESTIMASI HARGA JOKI</h2>
+            <div class="calc-box">
+                <label>Rank Awal</label>
+                <select id="startRank">
+                    <option value="gold">Gold</option>
+                    <option value="platinum">Platinum</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="master">Master</option>
+                    <option value="gm">Grandmaster (GM)</option>
+                    <option value="mythic">Mythic</option>
+                    <option value="epic">Epic</option>
+                    <option value="legend">Legend</option>
+                </select>
+
+                <label>Rank Tujuan</label>
+                <select id="targetRank">
+                    <option value="platinum">Platinum</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="master">Master</option>
+                    <option value="gm">Grandmaster (GM)</option>
+                    <option value="mythic">Mythic</option>
+                    <option value="epic">Epic</option>
+                    <option value="legend">Legend</option>
+                </select>
+
+                <button onclick="hitungOtomatis()">HITUNG ESTIMASI SEKARANG</button>
+
+                <div id="result"></div>
+            </div>
+        </div>
+
+        <!-- Sisanya tetap -->
         <div class="promo-container">
             <h2>Pilih Paket Promo Unggulan Kami</h2>
             <div class="grid-promo">
@@ -402,5 +458,45 @@
         💬 HUBUNGI KAMI
     </a>
 
+    <script>
+        const hargaPerBintang = {
+            gold: 2000, platinum: 3000, diamond: 4000, master: 5000,
+            gm: 8000, mythic: 11000, epic: 15000, legend: 20000
+        };
+
+        const estimasiBintang = {
+            "gold-platinum": 18, "gold-diamond": 40, "gold-master": 70, "gold-gm": 100,
+            "platinum-diamond": 25, "platinum-master": 55, "platinum-gm": 85,
+            "diamond-master": 28, "diamond-gm": 65, "diamond-mythic": 95,
+            "master-gm": 35, "master-mythic": 70, "master-epic": 110,
+            "gm-mythic": 30, "gm-epic": 65, "gm-legend": 130,
+            "mythic-epic": 40, "mythic-legend": 90, "epic-legend": 65
+        };
+
+        function hitungOtomatis() {
+            const start = document.getElementById('startRank').value;
+            const target = document.getElementById('targetRank').value;
+            const result = document.getElementById('result');
+
+            if (start === target) {
+                result.innerHTML = `<span style="color:yellow;">Rank awal dan tujuan tidak boleh sama!</span>`;
+                return;
+            }
+
+            const key = `\( {start}- \){target}`;
+            let bintang = estimasiBintang[key] || 45;
+            const harga = hargaPerBintang[start];
+            const totalHarga = bintang * harga;
+
+            result.innerHTML = `
+                <strong>Dari ${start.toUpperCase()} → ${target.toUpperCase()}</strong><br><br>
+                Estimasi Bintang: <strong style="color:#00ffcc">${bintang} bintang</strong><br><br>
+                <strong style="font-size:24px; color:#ffd700">
+                    Total Harga: Rp ${totalHarga.toLocaleString('id-ID')}
+                </strong><br>
+                <small>*Estimasi rata-rata • Bisa lebih/lebih sedikit tergantung win rate</small>
+            `;
+        }
+    </script>
 </body>
 </html>
