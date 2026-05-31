@@ -71,7 +71,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 25px;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
         }
         .pricelist-card {
             background-color: var(--bg-card);
@@ -124,6 +124,86 @@
             -webkit-text-fill-color: initial;
             color: #fff;
         }
+
+        /* STYLE AREA KALKULATOR JOKI */
+        .calc-section {
+            background-color: var(--bg-card);
+            border: 2px solid var(--main-accent);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .calc-group label {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .calc-group select {
+            padding: 14px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .calc-group select:focus {
+            border-color: var(--main-accent);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
+        }
+        
+        /* FLOATING BOX HARGA DALAM KALKULATOR */
+        .floating-price-box {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .floating-price-box .route-text {
+            font-size: 0.9rem;
+            color: var(--bg-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .floating-price-box .price-amount {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+            margin-bottom: 5px;
+        }
+        .floating-price-box .promo-badge {
+            display: inline-block;
+            background-color: var(--bg-dark);
+            color: var(--main-accent);
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 15px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
         /* Bagian Penawaran Paket Khusus */
         .promo-container {
             margin-bottom: 60px;
@@ -286,6 +366,8 @@
         @media(max-width: 768px) {
             h1 { font-size: 2rem; }
             h2 { font-size: 1.1rem; }
+            .calc-grid { grid-template-columns: 1fr; gap: 15px; }
+            .floating-price-box .price-amount { font-size: 1.8rem; }
             .btn-order { font-size: 1.2rem; padding: 15px 40px; width: 100%; }
             .floating-wa { font-size: 0.9rem; padding: 12px 20px; bottom: 15px; right: 15px; }
         }
@@ -346,6 +428,46 @@
             </div>
         </div>
 
+        <!-- ==================== BAGIAN KALKULATOR PINTAR ==================== -->
+        <div class="calc-section">
+            <h2 style="margin-bottom: 20px; color: var(--main-accent);">Cek Estimasi Harga Joki</h2>
+            <div class="calc-grid">
+                <div class="calc-group">
+                    <label for="rankAwal">Rank Awal Anda:</label>
+                    <select id="rankAwal" onchange="hitungHarga()">
+                        <option value="GOLD">GOLD</option>
+                        <option value="PLATINUM">PLATINUM</option>
+                        <option value="DIAMOND">DIAMOND</option>
+                        <option value="MASTER">MASTER</option>
+                        <option value="GM">GM (GRANDMASTER)</option>
+                        <option value="MYTHIC">MYTHIC</option>
+                        <option value="EPIC">EPIC</option>
+                        <option value="LEGEND">LEGEND</option>
+                    </select>
+                </div>
+                <div class="calc-group">
+                    <label for="rankTujuan">Rank Tujuan:</label>
+                    <select id="rankTujuan" onchange="hitungHarga()">
+                        <option value="GOLD">GOLD</option>
+                        <option value="PLATINUM">PLATINUM</option>
+                        <option value="DIAMOND">DIAMOND</option>
+                        <option value="MASTER">MASTER</option>
+                        <option value="GM">GM (GRANDMASTER)</option>
+                        <option value="MYTHIC" selected>MYTHIC</option>
+                        <option value="EPIC">EPIC</option>
+                        <option value="LEGEND">LEGEND</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="floating-price-box" id="priceBox">
+                <div class="route-text" id="ruteText">GOLD TO MYTHIC</div>
+                <div class="price-amount" id="totalHarga">Rp 400.000</div>
+                <div class="promo-badge" id="promoStatus">PROMO PAKETAN! 🔥</div>
+            </div>
+        </div>
+        <!-- ================================================================= -->
+
         <div class="promo-container">
             <h2>Pilih Paket Promo Unggulan Kami</h2>
             <div class="grid-promo">
@@ -390,7 +512,7 @@
         </div>
 
         <div class="order-container">
-            <a href="https://wa.me/6288224806307?text=Halo%20Rama%20Dhani%20Joki,%20saya%20mau%20order%20joki%20HoK%20dong!" target="_blank" class="btn-order">HUBUNGI & PESAN SEKARANG!</a>
+            <a id="btnOrderUtama" href="https://wa.me/6288224806307?text=Halo%20Rama%20Dhani%20Joki,%20saya%20mau%20order%20joki%20HoK!" target="_blank" class="btn-order">HUBUNGI & PESAN SEKARANG!</a>
         </div>
 
         <footer>
@@ -398,9 +520,59 @@
         </footer>
     </div>
 
-    <a href="https://wa.me/6288224806307?text=Halo%20Rama%20Dhani%20Joki,%20saya%20mau%20order%20joki%20HoK%20dong!" target="_blank" class="floating-wa">
+    <a id="btnOrderFloating" href="https://wa.me/6288224806307?text=Halo%20Rama%20Dhani%20Joki,%20saya%20mau%20order%20joki%20HoK!" target="_blank" class="floating-wa">
         💬 HUBUNGI KAMI
     </a>
 
-</body>
-</html>
+<script>
+    // 1. Tarif Normal Per Langkah/Per Tier Joki (Isi Berdasarkan Nilai di Card Pricelist Lu)
+    const hargaNormalKe = {
+        "GOLD": 2000,
+        "PLATINUM": 3000,
+        "DIAMOND": 4000,
+        "MASTER": 5000,
+        "GRANDMASTER": 8000,
+        "MYTHIC": 11000,
+        "EPIC": 15000,
+        "LEGEND": 20000
+    };
+
+    // Struktur Urutan Tingkatan Rank
+    const urutanRank = ["GOLD", "PLATINUM", "DIAMOND", "MASTER", "GRANDMASTER", "MYTHIC", "EPIC", "LEGEND"];
+
+    // 2. Database Promo Sesuai Poster Gambar Utama Lu
+    const databasePromo = {
+        // Paket Mythic
+        "GOLD_MYTHIC": 400000,
+        "PLATINUM_MYTHIC": 350000,
+        "DIAMOND_MYTHIC": 300000,
+        "MASTER_MYTHIC": 225000,
+        "GRANDMASTER_MYTHIC": 140000,
+
+        // Paket Epic
+        "GOLD_EPIC": 645000,
+        "PLATINUM_EPIC": 620000,
+        "DIAMOND_EPIC": 560000,
+        "MASTER_EPIC": 480000,
+        "GRANDMASTER_EPIC": 380000,
+        "MYTHIC_EPIC": 220000,
+
+        // Paket Legend
+        "GOLD_LEGEND": 1089000,
+        "PLATINUM_LEGEND": 1065000,
+        "DIAMOND_LEGEND": 1015000,
+        "MASTER_LEGEND": 945000,
+        "GRANDMASTER_LEGEND": 855000,
+        "MYTHIC_LEGEND": 715000,
+        "EPIC_LEGEND": 525000
+    };
+
+    function hitungHarga() {
+        let awal = document.getElementById("rankAwal").value;
+        let tujuan = document.getElementById("rankTujuan").value;
+        
+        const txtRute = document.getElementById("ruteText");
+        const txtHarga = document.getElementById("totalHarga");
+        const badgePromo = document.getElementById("promoStatus");
+        const btnUtama = document.getElementById("btnOrderUtama");
+        const btnFloat = document.getElementById("
